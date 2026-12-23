@@ -3,6 +3,7 @@ local terminal = "ghostty"
 local menu     = "fuzzel"
 
 -- VoxType (Speech-to-text)
+hl.bind("CTRL + ALT + V", hl.dsp.exec_cmd("voxtype paste-last"))
 hl.bind("ALT + Space", hl.dsp.exec_cmd("voxtype record start"))
 hl.bind("ALT + Space", hl.dsp.submap("voxtype_recording"))
 hl.define_submap("voxtype_recording", function()
