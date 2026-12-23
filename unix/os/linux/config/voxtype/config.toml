@@ -222,6 +222,7 @@ icon_theme = "minimal"
 
 [osd]
 frontend = "quickshell"
+style = "aegis-hud"
 
 [vad]
 enabled = true
