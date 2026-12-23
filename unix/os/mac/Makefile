@@ -60,6 +60,11 @@ twm:
 	@echo "Follow the instructions in the following link: https://nikitabobko.github.io/AeroSpace/guide"
 	@echo "Ensure that Aerospace starts up automatically through Settings > Search 'launch' > Login items & Extensions > Allow in Background > Open at Login"
 
+# Speech-to-text
+voxtype:
+	brew upgrade && brew install --cask peteonrails/voxtype/voxtype
+	@echo "Voxtype: run 'voxtype configure' to pick a model, hotkey and permissions."
+
 # Development
 # -----------------------------------------------------------------------------
 
