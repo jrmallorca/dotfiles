@@ -267,8 +267,9 @@ flutter:
 	sudo gpasswd -a $$USER android-sdk
 	sudo setfacl -R -m g:android-sdk:rwx /opt/android-sdk
 	sudo setfacl -d -m g:android-sdk:rwX /opt/android-sdk
-	# https://stackoverflow.com/questions/70173390/flutter-some-android-licenses-not-accepted-cannot-accept-licenses#70173740
-	echo "Use root to execute 'sdkmanager --licenses'"
+	sudo mkdir -p /opt/android-sdk/licenses
+	echo "24333f8a63b6825ea9c5514f83c2829b004d1fee" | sudo tee /opt/android-sdk/licenses/android-sdk-license
+	echo "84831b9409646a918e30573bab4c9c91346d8abd" | sudo tee /opt/android-sdk/licenses/android-sdk-preview-license   
 
 # Git
 # -----------------------------------------------------------------------------
