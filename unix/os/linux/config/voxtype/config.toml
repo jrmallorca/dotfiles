@@ -50,7 +50,7 @@ device = "default"
 sample_rate = 16000
 
 # Maximum recording duration in seconds (safety limit)
-max_duration_secs = 60
+max_duration_secs = 180
 
 # [audio.feedback]
 # Enable audio feedback sounds (beeps when recording starts/stops)
@@ -189,6 +189,8 @@ on_transcription = false
 #
 # Enable spoken punctuation conversion (e.g., say "period" to get ".")
 spoken_punctuation = true
+collapse_restarts = true
+format_numbers = true
 #
 # Custom word replacements (case-insensitive)
 # replacements = { "vox type" = "voxtype" }
@@ -220,3 +222,12 @@ icon_theme = "minimal"
 
 [osd]
 frontend = "quickshell"
+
+[vad]
+enabled = true
+
+[meeting]
+enabled = true
+
+[history]
+enabled = true
