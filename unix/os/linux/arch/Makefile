@@ -325,13 +325,18 @@ ollama:
 
 # Speech-to-text through LLM
 voxtype:
-	paru -Syu --needed wtype wl-clipboard libnotify pipewire-alsa voxtype quickshell
+	paru -Syu --needed wtype wl-clipboard libnotify pipewire-alsa voxtype quickshell curl jq
 	sudo usermod -aG input $$USER
 	voxtype setup --download --model parakeet-ultra-Q8_0.gguf
 	mkdir -p ~/.config/systemd/user
 	cp ./systemd/user/voxtype.service ~/.config/systemd/user/
 	systemctl --user daemon-reload
 	systemctl --user enable --now voxtype
+	@echo "Voxtype: log out and back in so the input group takes effect."
+	@if [ "$$IS_PERSONAL" = 'true' ]; then \
+		echo "Voxtype Jarvis: create the Groq key file, then paste your key into it:"; \
+		echo "  install -m 600 /dev/null ~/.config/voxtype/groq.key"; \
+	fi
 
 voxtype-gpu:
 	sudo voxtype setup gpu --enable
