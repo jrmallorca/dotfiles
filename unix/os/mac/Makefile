@@ -57,8 +57,8 @@ fonts:
 # Tiling Window Manager (TWM)
 twm:
 	brew upgrade && brew install --cask nikitabobko/tap/aerospace
-	echo "Follow the instructions in the following link: https://nikitabobko.github.io/AeroSpace/guide"
-	echo "Ensure that Aerospace starts up automatically through Settings > Search 'launch' > Login items & Extensions > Allow in Background > Open at Login", 
+	@echo "Follow the instructions in the following link: https://nikitabobko.github.io/AeroSpace/guide"
+	@echo "Ensure that Aerospace starts up automatically through Settings > Search 'launch' > Login items & Extensions > Allow in Background > Open at Login"
 
 # Development
 # -----------------------------------------------------------------------------
@@ -85,4 +85,4 @@ gitgpgkeys:
 	gpg --full-generate-key
 	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $2}' | cut -d '/' -f 2); \
 	gpg --armor --export $$GPGKEYID | pbcopy
-	echo "Paste the secret key into GitHub"
+	@echo "Paste the secret key into GitHub"

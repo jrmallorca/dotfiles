@@ -187,16 +187,16 @@ config:
 mountd:
 	paru -Syu --needed ntfs-3g
 	sudo mkdir -p /mnt/d
-	echo "Copy this into etc/fstab: UUID=<uuid> /mnt/d ntfs uid=1000,gid=1000,umask=0022,sync,auto,rw 0 0"
-	echo "Get UUID from the following command: lsblk -o NAME,FSTYPE,UUID"
-	echo "Do: sudo mount -av"
+	@echo "Copy this into etc/fstab: UUID=<uuid> /mnt/d ntfs uid=1000,gid=1000,umask=0022,sync,auto,rw 0 0"
+	@echo "Get UUID from the following command: lsblk -o NAME,FSTYPE,UUID"
+	@echo "Do: sudo mount -av"
 
 signal:
 	paru -Syu --needed signal-desktop
 
 spotify-tui:
 	paru -Syu --needed spotifyd spotify-tui
-	echo "Make the .config/spotifyd/spotifyd.conf for the login"
+	@echo "Make the .config/spotifyd/spotifyd.conf for the login"
 	sudo systemctl --user start spotifyd.service
 	sudo systemctl --user enable spotifyd.service
 
@@ -278,13 +278,13 @@ gitsshkeys:
 	ssh-keygen -t ed25519 -C "48072014+jrmallorca@users.noreply.github.com"
 	eval "$$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519
 	wl-copy < ~/.ssh/id_ed25519.pub
-	echo "Paste the secret key into GitHub"
+	@echo "Paste the secret key into GitHub"
 
 gitgpgkeys:
 	gpg --full-generate-key
 	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $2}' | cut -d '/' -f 2); \
 	gpg --armor --export $$GPGKEYID | wl-copy
-	echo "Paste the secret key into GitHub"
+	@echo "Paste the secret key into GitHub"
 
 # Extra
 # -----------------------------------------------------------------------------
