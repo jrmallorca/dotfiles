@@ -15,6 +15,8 @@ end)
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/bin/bar-style.sh toggle"))
+-- Notification panel. Does nothing unless swaync is running.
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("pgrep -x swaync && swaync-client --toggle-panel --skip-wait"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("edit-in-nvim.sh"))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))

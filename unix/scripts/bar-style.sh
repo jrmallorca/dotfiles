@@ -1,7 +1,8 @@
 #!/bin/bash
 
 # Starts Waybar in one of the styles in ~/.config/waybar/styles, and remembers
-# the choice.
+# the choice. Notifications (swaync) follow the bar, if they have a style with
+# the same name in ~/.config/swaync/styles.
 #
 #   bar-style.sh           start or restart the bar in the current style
 #   bar-style.sh <style>   switch to that style, e.g. islands
@@ -9,6 +10,7 @@
 #   bar-style.sh toggle    hide or show the bar
 
 STYLES="$HOME/.config/waybar/styles"
+SWAYNC="$HOME/.config/swaync"
 STATE="${XDG_STATE_HOME:-$HOME/.local/state}/bar-style"
 
 CURRENT=$(cat "$STATE" 2>/dev/null)
@@ -42,6 +44,12 @@ esac
 
 mkdir -p "$(dirname "$STATE")"
 echo "$CURRENT" >"$STATE"
+
+if [ -f "$SWAYNC/styles/$CURRENT.css" ]; then
+    echo "@import url(\"styles/$CURRENT.css\");" >"$SWAYNC/style.css"
+    # Without the check, swaync-client would start swaync
+    pgrep -x swaync >/dev/null && swaync-client --reload-css --skip-wait >/dev/null
+fi
 
 # Wait for the old bar to close before starting the new one
 pkill -x waybar

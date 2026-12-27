@@ -75,7 +75,7 @@ base:
 tools:
 	paru -Syu --needed unclutter tlp feh mpv ffmpeg zathura zathura-pdf-mupdf \
 		nodejs npm python python-pip networkmanager network-manager-applet \
-		brightnessctl dunst libinput zoxide trash-cli unzip jq kopia \
+		brightnessctl swaync libinput zoxide trash-cli unzip jq kopia \
 		alsa-utils bluez bluez-utils blueman \
 		imagemagick tectonic ghostscript rendercv-bin
 	sudo systemctl enable NetworkManager

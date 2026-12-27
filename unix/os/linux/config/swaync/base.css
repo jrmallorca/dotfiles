@@ -1,0 +1,107 @@
+/* Shared by every style in styles/. Gruvbox Material, matching Waybar.
+ * bar-style.sh picks the style, by writing style.css next to this file. */
+
+:root {
+    --bg: #1d2021;
+    --accent: #d8a657;
+    --red: #ea6962;
+    --muted: #a89984;
+
+    --text-color: #d4be98;
+    --text-color-disabled: var(--muted);
+    --bg-selected: var(--accent);
+    --noti-bg-darker: var(--bg);
+    --noti-bg-hover: rgba(212, 190, 152, 0.1);
+    --noti-bg-focus: transparent;
+    --noti-close-bg: #3c3836;
+    --noti-close-bg-hover: #595959;
+    --notification-icon-size: 32px;
+    --notification-shadow: none;
+    --font-size-summary: 15px;
+    --font-size-body: 15px;
+}
+
+* {
+    font-family: "Iosevka NF";
+}
+
+/* Line the pop-ups up with the window gaps */
+.floating-notifications {
+    padding-top: 16px;
+}
+
+.floating-notifications .notification-row .notification-background {
+    padding: 4px 20px;
+}
+
+/* Lighter cards, so they stand out from the panel */
+.control-center {
+    --noti-bg: 40, 40, 40;
+}
+
+.control-center .notification-row .notification-background {
+    padding: 4px 0;
+}
+
+.notification-row .notification-background .notification .notification-default-action {
+    padding: 8px 10px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .image {
+    margin: 0 10px 0 0;
+    border-radius: 4px;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .time {
+    font-size: 13px;
+    font-weight: normal;
+    color: var(--muted);
+}
+
+.widget {
+    margin: 4px 8px;
+}
+
+.widget-title > label {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.widget-dnd label {
+    font-size: 15px;
+}
+
+.widget-title > button {
+    font-size: 15px;
+    color: var(--bg);
+    background: var(--accent);
+    border: none;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 2px 12px;
+}
+
+.widget-dnd switch {
+    background: #3c3836;
+    border: none;
+    box-shadow: none;
+}
+
+.widget-dnd switch:checked {
+    background: var(--accent);
+}
+
+.widget-dnd switch slider {
+    background: var(--text-color);
+}
+
+/* Buttons on notifications, such as "Reply" */
+.notification-row .notification-background .notification-action > button {
+    background: rgba(212, 190, 152, 0.12);
+    border: none;
+    box-shadow: none;
+}
+
+.notification-row .notification-background .notification-action > button:hover {
+    background: rgba(212, 190, 152, 0.24);
+}

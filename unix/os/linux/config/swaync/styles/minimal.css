@@ -1,0 +1,23 @@
+/* Matches the Minimal bar: no borders, and a coloured title */
+
+@import url("../base.css");
+
+:root {
+    --cc-bg: rgba(0, 0, 0, 0.75);
+    --noti-bg: 0, 0, 0;
+    --noti-bg-alpha: 0.69;
+    --border-radius: 0;
+    --border: none;
+}
+
+.notification-row .notification-background .notification .notification-default-action .notification-content .text-box .summary {
+    color: var(--accent);
+}
+
+.notification-row .notification-background .notification.low .notification-default-action .notification-content .text-box .summary {
+    color: var(--muted);
+}
+
+.notification-row .notification-background .notification.critical .notification-default-action .notification-content .text-box .summary {
+    color: var(--red);
+}
