@@ -4,12 +4,15 @@
 
 .PHONY: all clean test init lockscreen backups
 
+# Fresh installs are personal unless IS_PERSONAL is already set (e.g. to false)
+export IS_PERSONAL ?= true
+
 # Initialise setup
 init-nvidia: etc package-manager base nvidia tools development lsp gitdiff mime browser terminal shell fisher fisher-plugins file-manager window-manager lockscreen fonts config
 
-init-amd: etc package-manager base nvidia tools development lsp gitdiff mime browser terminal shell fisher fisher-plugins file-manager window-manager lockscreen fonts config
+init-amd: etc package-manager base tools development lsp gitdiff mime browser terminal shell fisher fisher-plugins file-manager window-manager lockscreen fonts config
 
-init-wsl: etc package-manager base-wsl tools-wsl development editor lsp gitdiff terminal shell fisher fisher-plugins file-manager fonts apy config
+init-wsl: etc package-manager base-wsl tools-wsl development lsp gitdiff terminal shell fisher fisher-plugins file-manager fonts apy config
 
 init-archinstall-nvidia: etc package-manager nvidia tools development lsp gitdiff mime browser terminal mise shell fisher fisher-plugins file-manager window-manager lockscreen fonts config notes voxtype voxtype-gpu
 
@@ -58,8 +61,8 @@ package-manager:
 # https://askubuntu.com/a/1436921
 nvidia:
 	sudo systemctl disable nvidia-suspend nvidia-hibernate nvidia-resume
-	sudo cp -a ./nvidia/modprobe.d/. /etc/modprobe.d/
-	sudo cp -a ./nvidia/pacman.d/. /etc/pacman.d/
+	sudo cp -r --no-preserve=mode,ownership ./../nvidia/modprobe.d/. /etc/modprobe.d/
+	sudo cp -r --no-preserve=mode,ownership ./../nvidia/pacman.d/. /etc/pacman.d/
 
 base:
 	paru -Syu --needed grub base-devel reflector \
@@ -152,7 +155,7 @@ lf:
 window-manager: hyprland
 
 hyprland:
-	paru -Syu --needed hyprwayland-scanner hyprland hyprpaper waybar fuzzel qt6ct qt6-wayland libva cpio cmake meson
+	paru -Syu --needed hyprwayland-scanner hyprland hyprpaper waybar fuzzel hyprshot satty qt6ct qt6-wayland libva cpio cmake meson
 	hyprpm update
 	hyprpm add https://github.com/shezdy/hyprsplit
 	hyprpm enable hyprsplit
@@ -186,7 +189,6 @@ tools-wsl:
 		zoxide trash-cli
 
 config:
-	set IS_PERSONAL true
 	cd ../../../.. && \
 		make arch
 

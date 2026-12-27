@@ -14,7 +14,7 @@ hl.define_submap("voxtype_recording", function()
 end)
 
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("pkill waybar || waybar"))
+hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("~/bin/bar-style.sh toggle"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd("edit-in-nvim.sh"))
 hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
@@ -23,6 +23,9 @@ hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 -- Bar submap
 hl.bind("ALT + B", hl.dsp.submap("bar"))
 hl.define_submap("bar", function()
+    -- Switch to the next bar style
+    hl.bind("S", hl.dsp.exec_cmd("~/bin/bar-style.sh next"))
+    hl.bind("S", hl.dsp.submap("reset"))
     hl.bind("B", hl.dsp.exec_cmd("blueman-manager"))
     hl.bind("B", hl.dsp.submap("reset"))
     hl.bind("W", hl.dsp.exec_cmd("ghostty --title=nmtui-connect --command=nmtui-connect"))
@@ -64,17 +67,37 @@ hl.define_submap("power", function()
 end)
 
 -- Screenshot submap
-hl.bind(mainMod .. " + S", hl.dsp.submap("screenshot"))
-hl.define_submap("screenshot", function()
-    -- Fullscreen
-    hl.bind("F", hl.dsp.exec_cmd("grimblast copysave screen $HOME/Media/screenshots/full/$(date +'%F-%T.png')"))
+-- Key: save the screenshot and copy it to the clipboard.
+-- Shift + key: open it in Satty to mark up. Enter then saves, copies and closes.
+local shotDir = "$HOME/Media/screenshots/"
+local function screenshot(mode, folder)
+    return hl.dsp.exec_cmd("hyprshot " .. mode .. " -o " .. shotDir .. folder)
+end
+local function screenshotEdit(mode, folder)
+    local dir = shotDir .. folder
+    return hl.dsp.exec_cmd("mkdir -p " .. dir .. " && hyprshot " .. mode .. " --raw | satty -f - -o " .. dir
+        .. "/%Y-%m-%d-%H%M%S_satty.png --copy-command wl-copy"
+        .. " --actions-on-enter save-to-clipboard,save-to-file,exit")
+end
+-- Waybar shows the submap's name while it is open, so the name lists the keys.
+local shotMenu = "Screenshot:  S area  |  F monitor  |  A window  |  +Shift edit"
+hl.bind("ALT + S", hl.dsp.submap(shotMenu))
+hl.define_submap(shotMenu, function()
+    -- Current monitor
+    hl.bind("F", screenshot("-m output -m active", "full"))
     hl.bind("F", hl.dsp.submap("reset"))
+    hl.bind("SHIFT + F", screenshotEdit("-m output -m active", "full"))
+    hl.bind("SHIFT + F", hl.dsp.submap("reset"))
     -- Selected area
-    hl.bind("S", hl.dsp.exec_cmd("grimblast copysave area $HOME/Media/screenshots/area/$(date +'%F-%T.png')"))
+    hl.bind("S", screenshot("-m region", "area"))
     hl.bind("S", hl.dsp.submap("reset"))
+    hl.bind("SHIFT + S", screenshotEdit("-m region", "area"))
+    hl.bind("SHIFT + S", hl.dsp.submap("reset"))
     -- Active window
-    hl.bind("A", hl.dsp.exec_cmd("grimblast copysave active $HOME/Media/screenshots/active/$(date +'%F-%T.png')"))
+    hl.bind("A", screenshot("-m window -m active", "active"))
     hl.bind("A", hl.dsp.submap("reset"))
+    hl.bind("SHIFT + A", screenshotEdit("-m window -m active", "active"))
+    hl.bind("SHIFT + A", hl.dsp.submap("reset"))
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 

@@ -1,0 +1,97 @@
+/* Configuration reference: https://github.com/Alexays/Waybar/wiki/Configuration */
+
+@import "../../colors.css";
+
+* {
+    font-family: "Iosevka NF";
+    font-size: 15px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+window#waybar {
+    color: @text;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0));
+}
+
+tooltip {
+    background: @bg;
+    border: 2px solid @accent;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px;
+}
+
+#workspaces {
+    margin-left: 16px;
+}
+
+#workspaces button {
+    color: alpha(@text, 0.55);
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    padding: 0 9px;
+}
+
+#workspaces button:hover {
+    color: @text;
+}
+
+/* Shown on the other monitor */
+#workspaces button.visible {
+    color: @text;
+}
+
+#workspaces button.active {
+    color: @accent;
+    font-weight: bold;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#submap {
+    color: @accent;
+    margin-left: 18px;
+}
+
+#clock {
+    font-weight: bold;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#battery,
+#custom-voxtype {
+    margin-right: 18px;
+}
+
+#pulseaudio.muted {
+    color: alpha(@text, 0.55);
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @green;
+}
+
+#battery.warning:not(.charging) {
+    color: @accent;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+}

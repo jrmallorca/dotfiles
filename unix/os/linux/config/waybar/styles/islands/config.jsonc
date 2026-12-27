@@ -1,0 +1,51 @@
+{
+    "layer": "top",
+    "position": "bottom",
+    "height": 36,
+    "margin-bottom": 8,
+    "margin-left": 20,
+    "margin-right": 20,
+    "modules-left": [
+        "hyprland/workspaces",
+        "hyprland/submap"
+    ],
+    "modules-center": [
+        "clock"
+    ],
+    "modules-right": [
+        // "custom/voxtype",
+        "tray",
+        "pulseaudio",
+        "network",
+        "battery",
+        "battery#bat2"
+    ],
+    "include": [
+        "~/.config/waybar/modules.jsonc"
+    ],
+    // These override modules.jsonc, to show more detail
+    "clock": {
+        "format": "{:%a %d %b   %H:%M}",
+        "format-alt": "{:%H:%M}"
+    },
+    "pulseaudio": {
+        "format": "{icon}  {volume}%",
+        "format-muted": "󰝟  muted"
+    },
+    "network": {
+        "format-wifi": "󰖩  {essid}",
+        "format-ethernet": "󰈀  Wired",
+        "format-linked": "󰈀  No IP",
+        "format-disconnected": "󰖪  Offline"
+    },
+    "battery": {
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰂄  {capacity}%"
+    },
+    "battery#bat2": {
+        "format": "{icon}  {capacity}%",
+        "format-charging": "󰂄  {capacity}%",
+        "format-plugged": "󰂄  {capacity}%"
+    }
+}

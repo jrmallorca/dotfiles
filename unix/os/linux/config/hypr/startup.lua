@@ -3,7 +3,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle")                         -- Idle manager
     -- hl.exec_cmd("waydroid session start")        -- Start waydroid
 
-    hl.exec_cmd("waybar")                           -- Status bar
+    hl.exec_cmd("~/bin/bar-style.sh")               -- Status bar
     hl.exec_cmd("dunst")                            -- Notification daemon
     hl.exec_cmd("hyprpaper")                        -- Wallpaper manager
     hl.exec_cmd("zen-browser", { workspace = "1 silent" })

@@ -1,0 +1,113 @@
+/* Configuration reference: https://github.com/Alexays/Waybar/wiki/Configuration */
+
+@import "../../colors.css";
+
+* {
+    font-family: "Iosevka NF";
+    font-size: 15px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+}
+
+window#waybar {
+    color: @text;
+    background: transparent;
+}
+
+tooltip {
+    background: @bg;
+    border: 2px solid @accent;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px;
+}
+
+#workspaces,
+#submap,
+#clock,
+.modules-right {
+    background: rgba(0, 0, 0, 0.67);
+    border: 2px solid @accent;
+    border-radius: 10px;
+    padding: 3px 12px;
+}
+
+#workspaces {
+    padding: 3px 5px;
+}
+
+#workspaces button {
+    color: alpha(@text, 0.55);
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    border-radius: 6px;
+    padding: 0 8px;
+    margin: 2px;
+}
+
+#workspaces button:hover {
+    color: @text;
+}
+
+/* Shown on the other monitor */
+#workspaces button.visible {
+    color: @text;
+}
+
+#workspaces button.active {
+    color: @bg;
+    background: @accent;
+}
+
+#workspaces button.urgent {
+    color: @red;
+}
+
+#submap {
+    color: @bg;
+    background: @accent;
+    margin-left: 8px;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#battery,
+#custom-voxtype {
+    padding: 0 9px;
+}
+
+#pulseaudio {
+    color: @purple;
+}
+
+#network {
+    color: @aqua;
+}
+
+#battery {
+    color: @green;
+}
+
+#pulseaudio.muted {
+    color: alpha(@text, 0.55);
+}
+
+#network.disconnected {
+    color: @red;
+}
+
+#battery.warning:not(.charging) {
+    color: @accent;
+}
+
+#battery.critical:not(.charging) {
+    color: @red;
+}
