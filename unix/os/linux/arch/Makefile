@@ -151,11 +151,7 @@ lf:
 window-manager: hyprland
 
 hyprland:
-	paru -Syu --needed hyprwayland-scanner hyprland hyprpaper waybar fuzzel hyprshot satty qt6ct qt6-wayland libva cpio cmake meson
-	hyprpm update
-	hyprpm add https://github.com/shezdy/hyprsplit
-	hyprpm enable hyprsplit
-	hyprpm reload
+	paru -Syu --needed hyprwayland-scanner hyprland hypridle hyprpaper waybar fuzzel hyprshot satty qt6ct qt6-wayland libva cpio cmake meson
 
 login-manager: ly
 
