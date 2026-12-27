@@ -73,7 +73,9 @@ tooltip label {
 #submap {
     color: @bg;
     background: @accent;
+    font-size: 13px; /* Fits the longest menu beside ten workspaces */
     margin-left: 8px;
+    padding: 3px 8px;
 }
 
 #tray,

@@ -2,11 +2,14 @@ local mainMod  = "SUPER"
 local terminal = "ghostty"
 local menu     = "fuzzel"
 
+-- Waybar shows a submap's name while it is open, so each name lists its keys.
+
 -- VoxType (Speech-to-text)
+local voxMenu = "Recording: Alt+Space stop | Esc cancel"
 hl.bind("CTRL + ALT + V", hl.dsp.exec_cmd("voxtype paste-last"))
 hl.bind("ALT + Space", hl.dsp.exec_cmd("voxtype record start"))
-hl.bind("ALT + Space", hl.dsp.submap("voxtype_recording"))
-hl.define_submap("voxtype_recording", function()
+hl.bind("ALT + Space", hl.dsp.submap(voxMenu))
+hl.define_submap(voxMenu, function()
     hl.bind("ALT + Space", hl.dsp.exec_cmd("voxtype record stop"))
     hl.bind("ALT + Space", hl.dsp.submap("reset"))
     hl.bind("escape", hl.dsp.exec_cmd("voxtype record cancel"))
@@ -23,8 +26,9 @@ hl.bind(mainMod .. " + F", hl.dsp.window.float({ action = "toggle" }))
 hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 
 -- Bar submap
-hl.bind("ALT + B", hl.dsp.submap("bar"))
-hl.define_submap("bar", function()
+local barMenu = "Bar: S style | B bluetooth | W wifi | HL light | JK vol | M mute"
+hl.bind("ALT + B", hl.dsp.submap(barMenu))
+hl.define_submap(barMenu, function()
     -- Switch to the next bar style
     hl.bind("S", hl.dsp.exec_cmd("~/bin/bar-style.sh next"))
     hl.bind("S", hl.dsp.submap("reset"))
@@ -45,26 +49,34 @@ hl.define_submap("bar", function()
 end)
 
 -- Resize windows submap
-hl.bind("ALT + R", hl.dsp.submap("resize"))
-hl.define_submap("resize", function()
+local resizeMenu = "Resize: Arrows or HJKL | Esc done"
+hl.bind("ALT + R", hl.dsp.submap(resizeMenu))
+hl.define_submap(resizeMenu, function()
     hl.bind("right", hl.dsp.window.resize({ x = 10, y = 0 }), { repeating = true })
+    hl.bind("L", hl.dsp.window.resize({ x = 10, y = 0 }), { repeating = true })
     hl.bind("left", hl.dsp.window.resize({ x = -10, y = 0 }), { repeating = true })
+    hl.bind("H", hl.dsp.window.resize({ x = -10, y = 0 }), { repeating = true })
     hl.bind("up", hl.dsp.window.resize({ x = 0, y = -10 }), { repeating = true })
+    hl.bind("K", hl.dsp.window.resize({ x = 0, y = -10 }), { repeating = true })
     hl.bind("down", hl.dsp.window.resize({ x = 0, y = 10 }), { repeating = true })
+    hl.bind("J", hl.dsp.window.resize({ x = 0, y = 10 }), { repeating = true })
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
 -- Power menu submap
-hl.bind("ALT + Q", hl.dsp.submap("power"))
-hl.define_submap("power", function()
-    hl.bind("Q", hl.dsp.exec_cmd("shutdown now"))
-    hl.bind("Q", hl.dsp.submap("reset"))
+-- Shift guards the keys that close everything.
+local powerMenu = "Power: L lock | S suspend | +Shift: E log out, R reboot, P off"
+hl.bind("ALT + Q", hl.dsp.submap(powerMenu))
+hl.define_submap(powerMenu, function()
     hl.bind("L", hl.dsp.exec_cmd("physlock"))
     hl.bind("L", hl.dsp.submap("reset"))
     hl.bind("S", hl.dsp.exec_cmd("systemctl suspend"))
     hl.bind("S", hl.dsp.submap("reset"))
-    hl.bind("R", hl.dsp.exec_cmd("reboot"))
-    hl.bind("R", hl.dsp.submap("reset"))
+    hl.bind("SHIFT + E", hl.dsp.exit())
+    hl.bind("SHIFT + R", hl.dsp.exec_cmd("reboot"))
+    hl.bind("SHIFT + R", hl.dsp.submap("reset"))
+    hl.bind("SHIFT + P", hl.dsp.exec_cmd("shutdown now"))
+    hl.bind("SHIFT + P", hl.dsp.submap("reset"))
     hl.bind("escape", hl.dsp.submap("reset"))
 end)
 
@@ -81,8 +93,7 @@ local function screenshotEdit(mode, folder)
         .. "/%Y-%m-%d-%H%M%S_satty.png --copy-command wl-copy"
         .. " --actions-on-enter save-to-clipboard,save-to-file,exit")
 end
--- Waybar shows the submap's name while it is open, so the name lists the keys.
-local shotMenu = "Screenshot:  S area  |  F monitor  |  A window  |  +Shift edit"
+local shotMenu = "Screenshot: S area | F monitor | A window | +Shift edit"
 hl.bind("ALT + S", hl.dsp.submap(shotMenu))
 hl.define_submap(shotMenu, function()
     -- Current monitor
