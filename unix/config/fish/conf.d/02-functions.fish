@@ -55,11 +55,10 @@ end
 function gsetup -d 'Set up a new repository using a repository name'
     set repository (basename $PWD) # Assume repository name is the same in GitHub
     set username jrmallorca # Set username in GitHub
-    git init # Initialise repository
+    git init -b main # Initialise repository
     git add -A # Add all changes in repository
     git commit -m "Initial commit" # Commit all changes
-    git remote add origin \  # Link remote repository
-    git@github.com:$username/$repository.git
+    git remote add origin git@github.com:$username/$repository.git # Link remote repository
     git push -u origin main # Push all changes to remote repository
 end
 
