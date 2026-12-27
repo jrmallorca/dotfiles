@@ -5,7 +5,7 @@ Description=back up home directory
 User=root
 EnvironmentFile=/root/bws-access-token-env
 Environment="USER_HOME=/home/jon"
-ExecStart=/usr/bin/bash /home/jon/bin/backup-home.sh
+ExecStart=/usr/bin/bash /usr/local/bin/backup-home.sh
 
 [Install]
 WantedBy=default.target

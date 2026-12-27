@@ -7,7 +7,7 @@ After=network-online.target
 User=root
 EnvironmentFile=/root/bws-access-token-env
 Environment="USER_HOME=/home/jon"
-ExecStart=/usr/bin/bash /home/jon/bin/backup-backblaze-b2.sh
+ExecStart=/usr/bin/bash /usr/local/bin/backup-backblaze-b2.sh
 
 [Install]
 WantedBy=default.target

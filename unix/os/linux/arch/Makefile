@@ -2,7 +2,7 @@
 # Arch Setup
 # -----------------------------------------------------------------------------
 
-.PHONY: all clean test init lockscreen
+.PHONY: all clean test init lockscreen backups
 
 # Initialise setup
 init-nvidia: etc package-manager base nvidia tools development lsp gitdiff mime browser terminal shell fisher fisher-plugins file-manager window-manager lockscreen fonts config
@@ -19,8 +19,18 @@ init-archinstall-amd: etc package-manager tools development lsp gitdiff mime bro
 # Dot Files
 # -----------------------------------------------------------------------------
 
+# Don't preserve ownership, otherwise /etc and the files copied become editable without root
 etc:
-	sudo cp -a ./../etc/. /etc/
+	sudo cp -r --no-preserve=mode,ownership ./../etc/. /etc/
+
+# Backup scripts run as root, so install them where only root can edit them.
+# Set up the BWS access token and the Kopia repository first (see README).
+backups:
+	@sudo test -f /root/bws-access-token-env || { echo "Missing /root/bws-access-token-env. See README."; exit 1; }
+	sudo install -o root -g root -m 755 ./../usr/local/bin/*.sh /usr/local/bin/
+	sudo install -o root -g root -m 644 ./../etc/systemd/system/backup-*.service ./../etc/systemd/system/backup-*.timer /etc/systemd/system/
+	sudo systemctl daemon-reload
+	sudo systemctl enable --now backup-home.timer backup-backblaze-b2.timer
 
 getty: etc
 	sudo systemctl enable getty@tty1
