@@ -102,8 +102,8 @@ cmd git_root %{{
 # Copy the path of selected file
 cmd copy_path %{{
     set -l file_path (readlink -f "$f")
-    echo -n "$file_path" 2>/dev/null | xclip -selection clipboard >/dev/null 2>&1
-    notify-send "Copied to Clipboard" "$file_path"
+    echo -n "$file_path" | wl-copy >/dev/null 2>&1
+    and notify-send "Copied to Clipboard" "$file_path"
 }}
 
 # Open
@@ -114,8 +114,7 @@ cmd run ${{
 }}
 
 cmd new-instance %{{
-    set -l current_dir (pwd)
-    setsid -f ~/dotfiles/arch/scripts/open-lf "$current_dir" >/dev/null 2>&1
+    setsid -f ghostty -e lf "$PWD" >/dev/null 2>&1
 }}
 
 cmd open ${{
@@ -154,11 +153,12 @@ cmd gui %{{
 cmd open-with %{{
     echo -n "Open with: "
     read program
-    if [ -n "$(command -v "$program")" ]; then
-        "$program" "$fx" >/dev/null 2>&1
+    if command -q "$program"
+        # Run in the background so lf stays usable, and pass each selected file separately
+        $program (string split \n -- "$fx") </dev/null >/dev/null 2>&1 &
     else
         echo "$program not found"
-    fi
+    end
 }}
 
 # New file/directory
