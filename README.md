@@ -64,4 +64,12 @@ A few scripts are run through `systemd` and require the `$BWS_ACCESS_TOKEN` secr
 
 Source: [Baeldung Linux](https://www.baeldung.com/linux/systemd-services-environment-variables)
 
-The `initialise-home-backup.sh` script is meant to be run as root when initialising `kopia` in the root user's home directory. Use `sudo`.
+Once the token file exists, create the local `kopia` repository in the root user's home directory, then install the backup scripts and enable their timers. The Backblaze B2 repository must already exist.
+
+```shell
+cd ~/dotfiles/unix/os/linux/
+sudo ./usr/local/bin/initialise-home-backup.sh "$HOME"
+cd arch && make backups
+```
+
+The scripts run as root, so they live in `/usr/local/bin`, where only root can edit them. After changing one, run `make backups` again.
