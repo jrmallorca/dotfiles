@@ -38,10 +38,6 @@ backups:
 getty: etc
 	sudo systemctl enable getty@tty1
 
-# Transfer cron jobs
-cron:
-	sudo cp mirrorlist /etc/cron.daily/
-
 # -----------------------------------------------------------------------------
 # Programs
 # -----------------------------------------------------------------------------
@@ -318,13 +314,6 @@ docker:
 	paru -Syu --needed --noconfirm docker
 	- sudo groupadd docker && usermod -aG docker $$USER && newgrp docker
 	sudo systemctl enable docker.service
-
-dockerosx: docker
-	sudo systemctl enable containerd.service
-	paru -Syu --needed --noconfirm qemu libvirt dnsmasq virt-manager bridge-utils flex bison iptables-nft edk2-ovmf
-	sudo systemctl enable --now libvirtd
-	sudo systemctl enable --now virtlogd
-	sudo modprobe kvm
 
 # QMK Firmware for keyboards
 qmk:

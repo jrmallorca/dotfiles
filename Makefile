@@ -19,12 +19,6 @@ mac: unix is-personal
 .PHONY: arch
 arch: linux-gui unix is-personal
 
-ubuntu: linux-gui unix is-personal
-	cd ./unix/os/linux/ubuntu-20.04 && make configuration
-
-termux: unix
-	cd ./unix/os/linux/termux && make configuration
-
 # Helpers
 # -----------------------------------------------------------------------------
 
