@@ -46,6 +46,17 @@ make init-archinstall-amd
 
 There may be a few instances it asks for your password. Fill it in.
 
+### How configs are linked
+
+On Arch, `make arch` links the files in `~/.config` and `~/bin` to this repository with GNU Stow, so an edit here is live straight away.
+
+- Run `make arch` again after adding, moving or deleting a file.
+- It stops without changing anything if a normal file is in the way. Move that file away and try again.
+- `make unlink` removes the links.
+- `mimeapps.list`, `gh/config.yml` and `user-dirs.*` are copied, because other programs rewrite them.
+
+On the Mac, `make mac` still copies everything.
+
 ## Notes on scripts
 
 A few scripts are run through `systemd` and require the `$BWS_ACCESS_TOKEN` secret. Create `bws-access-token-env` file that assigns `$BWS_ACCESS_TOKEN` to the value of your BitWarden Secrets Manager Access Token.
