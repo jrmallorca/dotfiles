@@ -591,7 +591,7 @@ map zDw win_z Downloads
 map zdc z ~/Documents
 map zj z ~/Documents/journal
 map zz z ~/Documents/zettelkasten
-map zvw z ~/work-vault
+map zvw z ~/Documents/work-vault
 map zE z /etc
 map zU z /usr
 map zmc z /mnt/c
