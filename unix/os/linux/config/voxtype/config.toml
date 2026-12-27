@@ -175,6 +175,12 @@ on_recording_stop = false
 # Show notification with transcribed text after transcription completes
 on_transcription = false
 
+# Passes text through unchanged unless it starts with "Jarvis". Without the Groq key
+# file (~/.config/voxtype/groq.key), nothing is sent anywhere.
+[output.post_process]
+command = "voxtype-jarvis.sh"
+timeout_ms = 15000
+
 # [output.post_process]
 # Pipe transcribed text through an external command for cleanup before output.
 # The command receives text on stdin and outputs processed text on stdout.
