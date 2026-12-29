@@ -5,6 +5,9 @@
 	# Name and email. Only personal computers have this file (config-personal).
 	path = ~/.config/git/identity
 
+[init]
+	defaultBranch = main
+
 [core]
 	pager = diff-so-fancy | less --tabs=4 -RFX
 
