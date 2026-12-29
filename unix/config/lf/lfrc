@@ -120,7 +120,7 @@ cmd new-instance %{{
 cmd open ${{
     set -l mime_type (file --mime-type "$f" -bL)
     switch $mime_type
-        case "text/*" "application/json" "inode/*" "application/octet-stream"
+        case "text/*" "application/json" "application/*javascript" "inode/*" "application/octet-stream"
             "$EDITOR" "$f"
         case "*"
             xdg-open "$f"
@@ -128,20 +128,15 @@ cmd open ${{
 }}
 
 cmd open-new-window %{{
-    set -l num_files (echo "$fx" | wc -l)
-    set -l i 1
-    while [ $i -le $num_files ]
-        set -l file (echo "$fx" | sed -n "$i p")
-
-        set -l mime_type (file --mime-type "$f" -bL)
+    for file in (string split \n -- "$fx")
+        set -l mime_type (file --mime-type "$file" -bL)
         switch $mime_type
-            case "text/*" "application/json" "inode/*" "application/octet-stream"
-                setsid ghostty -e="sh -c 'sleep 0.5 && "$EDITOR" "$file"' >/dev/null 2>&1 &"
+            case "text/*" "application/json" "application/*javascript" "inode/*" "application/octet-stream"
+                # The delay lets the window reach its final size before the editor starts
+                setsid -f ghostty -e sh -c 'sleep 0.5; exec "$0" "$1"' "$EDITOR" "$file" >/dev/null 2>&1
             case "*"
-                setsid xdg-open "$f" >/dev/null 2>&1 &
+                setsid -f xdg-open "$file" >/dev/null 2>&1
         end
-
-        set i (math "$i + 1")
     end
 }}
 
@@ -530,7 +525,7 @@ map mc $sh $HOME/dotfiles/unix/scripts/make-config.sh
 map p paste
 map y copy
 map x cut
-map chx chmodx
+map chx make_executable
 #map g gui
 map Y copy_path
 
@@ -560,7 +555,6 @@ map n
 map nd mkdir
 map nf mkfile
 map ns mkscript
-map nn new_notes
 
 # Open [ o ]
 
