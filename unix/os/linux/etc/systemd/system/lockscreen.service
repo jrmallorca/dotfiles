@@ -8,6 +8,8 @@ Before=suspend-then-hibernate.target
 User=jon
 Type=forking
 Environment=DISPLAY=:0
+# Skip if the screen is already locked, otherwise it needs unlocking twice
+ExecCondition=/usr/bin/sh -c '! pidof physlock'
 ExecStart=/usr/bin/physlock -dms -p "Please enter password to unlock"
 
 [Install]
