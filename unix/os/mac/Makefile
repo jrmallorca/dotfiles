@@ -19,17 +19,19 @@ configuration:
 
 # Base
 # -----------------------------------------------------------------------------
+export PATH := /opt/homebrew/bin:$(PATH)
+
 # Install main programs.
 init: SHELL:=/bin/bash
 init: package-manager tools gitdiff shell fisher fisher-plugins fonts twm
 	brew upgrade
 
 package-manager:
-	curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh
+	/bin/bash -c "$$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 
 tools:
 	brew upgrade && brew install gnupg wget fzf fd bat ripgrep jq \
-		neovim zoxide diff-so-fancy lf gh trash-cli ctpv
+		neovim zoxide diff-so-fancy lf gh trash-cli ctpv mise
 	brew install --cask cursorcerer ghostty
 
 gitdiff:
@@ -51,7 +53,6 @@ fisher-plugins:
 	nvm install lts
 
 fonts:
-	brew tap homebrew/cask-fonts
 	brew upgrade && brew install --cask font-iosevka-nerd-font
 
 # Tiling Window Manager (TWM)

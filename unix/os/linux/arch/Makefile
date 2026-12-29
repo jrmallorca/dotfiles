@@ -72,7 +72,7 @@ tools:
 	paru -Syu --needed unclutter tlp feh mpv ffmpeg zathura zathura-pdf-mupdf \
 		nodejs npm python python-pip networkmanager network-manager-applet \
 		brightnessctl swaync libinput zoxide trash-cli unzip jq kopia \
-		alsa-utils bluez bluez-utils blueman \
+		alsa-utils pavucontrol bluez bluez-utils blueman \
 		imagemagick tectonic ghostscript rendercv-bin
 	sudo systemctl enable NetworkManager
 	sudo systemctl enable tlp
@@ -121,7 +121,8 @@ browser:
 terminal:
 	paru -Syu --needed ghostty
 
-shell:
+# fish starts mise in every shell
+shell: mise
 	paru -Syu --needed fish
 	echo /usr/bin/fish | sudo tee -a /etc/shells
 	chsh -s /usr/bin/fish
