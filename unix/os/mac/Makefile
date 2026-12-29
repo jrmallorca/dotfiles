@@ -23,7 +23,7 @@ export PATH := /opt/homebrew/bin:$(PATH)
 
 # Install main programs.
 init: SHELL:=/bin/bash
-init: package-manager tools gitdiff shell fisher fisher-plugins fonts twm
+init: package-manager tools shell fisher fisher-plugins fonts twm
 	brew upgrade
 
 package-manager:
@@ -33,10 +33,6 @@ tools:
 	brew upgrade && brew install gnupg wget fzf fd bat ripgrep jq \
 		neovim zoxide diff-so-fancy lf gh trash-cli ctpv mise
 	brew install --cask cursorcerer ghostty
-
-gitdiff:
-	git config --global core.pager "diff-so-fancy | less --tabs=4 -RFX"
-	git config --global interactive.diffFilter "diff-so-fancy --patch"
 
 shell:
 	brew install fish

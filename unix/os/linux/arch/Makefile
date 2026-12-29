@@ -85,31 +85,14 @@ development:
 		openssh tree-sitter-cli zellij worktrunk stow
 	python3 -m venv .venv; . .venv/bin/activate; pip3 install pynvim; deactivate
 	rm -r .venv
-	git config --global user.email "48072014+jrmallorca@users.noreply.github.com"
-	git config --global user.name "Jonquil Isys Mallorca"
 
 # LSPs, linters and formatters
 lsp:
 	paru -Syu --needed checkmake
 
+# Used by unix/config/git/config
 gitdiff:
 	paru -Syu --needed diff-so-fancy
-	# Use diff-so-fancy for all diff output
-	git config --global core.pager "diff-so-fancy | less --tabs=4 -RFX"
-	git config --global interactive.diffFilter "diff-so-fancy --patch"
-	# Use better colors for diff output
-	git config --global color.ui true
-	git config --global color.diff-highlight.oldNormal    "red bold"
-	git config --global color.diff-highlight.oldHighlight "red bold 52"
-	git config --global color.diff-highlight.newNormal    "green bold"
-	git config --global color.diff-highlight.newHighlight "green bold 22"
-	git config --global color.diff.meta       "11"
-	git config --global color.diff.frag       "magenta bold"
-	git config --global color.diff.func       "146 bold"
-	git config --global color.diff.commit     "yellow bold"
-	git config --global color.diff.old        "red bold"
-	git config --global color.diff.new        "green bold"
-	git config --global color.diff.whitespace "red reverse"
 
 # Configures mimes for xdg-open
 mime:
