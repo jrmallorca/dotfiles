@@ -17,3 +17,8 @@ if status is-interactive
 else
     mise activate fish --shims | source
 end
+
+# Fuzzy search: Ctrl+R history, Ctrl+T files, Alt+C folders
+if status is-interactive; and type -q fzf
+    fzf --fish | source
+end
