@@ -26,7 +26,7 @@ If Wi-Fi is not set up after installation, then we may need to set it up ourselv
 
 ```
 ssh-keygen -t ed25519 -C "YOUR_EMAIL_HERE"
-eval "$$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519
+eval "$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519
 wl-copy < ~/.ssh/id_ed25519.pub
 ```
 

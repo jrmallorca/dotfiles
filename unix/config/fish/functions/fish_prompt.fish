@@ -1,6 +1,6 @@
 function fish_prompt
     if test -n "$SSH_CONNECTION"
-        printf '%s ' $HOSTNAME
+        printf '%s ' $hostname
     end
 
     set_color red

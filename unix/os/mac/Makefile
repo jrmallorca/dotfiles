@@ -89,6 +89,6 @@ flutter: java
 
 gitgpgkeys:
 	gpg --full-generate-key
-	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $2}' | cut -d '/' -f 2); \
+	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $$2}' | cut -d '/' -f 2); \
 	gpg --armor --export $$GPGKEYID | pbcopy
-	@echo "Paste the secret key into GitHub"
+	@echo "Paste the public key (already copied) into GitHub"

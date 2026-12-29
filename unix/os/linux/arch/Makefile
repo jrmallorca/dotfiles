@@ -283,13 +283,13 @@ gitsshkeys:
 	ssh-keygen -t ed25519 -C "48072014+jrmallorca@users.noreply.github.com"
 	eval "$$(ssh-agent -s)" && ssh-add ~/.ssh/id_ed25519
 	wl-copy < ~/.ssh/id_ed25519.pub
-	@echo "Paste the secret key into GitHub"
+	@echo "Paste the public key (already copied) into GitHub"
 
 gitgpgkeys:
 	gpg --full-generate-key
-	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $2}' | cut -d '/' -f 2); \
+	GPGKEYID=$$(gpg --list-secret-keys --keyid-format=long | grep sec | head -1 | awk '{print $$2}' | cut -d '/' -f 2); \
 	gpg --armor --export $$GPGKEYID | wl-copy
-	@echo "Paste the secret key into GitHub"
+	@echo "Paste the public key (already copied) into GitHub"
 
 # Extra
 # -----------------------------------------------------------------------------
@@ -309,8 +309,10 @@ apy:
 
 docker:
 	paru -Syu --needed --noconfirm docker
-	- sudo groupadd docker && usermod -aG docker $$USER && newgrp docker
+	sudo groupadd -f docker
+	sudo usermod -aG docker $$USER
 	sudo systemctl enable docker.service
+	@echo "Docker: log out and back in so the docker group takes effect."
 
 # QMK Firmware for keyboards
 qmk:
@@ -344,4 +346,6 @@ voxtype-gpu:
 # https://github.com/remsky/Kokoro-FastAPI?tab=readme-ov-file
 kokorotts:
 	paru -Syu --needed uv espeak-ng
-	cd ~ && git clone https://github.com/remsky/Kokoro-FastAPI.git
+	mkdir -p ~/git-installs
+	# tts.service runs it from here
+	cd ~/git-installs && git clone https://github.com/remsky/Kokoro-FastAPI.git
