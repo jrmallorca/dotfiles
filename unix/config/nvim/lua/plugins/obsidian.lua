@@ -77,35 +77,22 @@ return {
     open_notes_in = "vsplit",
     callbacks = {
       enter_note = function(note)
-        vim.keymap.set("n", "<CR>", require("obsidian").actions.smart_action, {
-          desc = "Obsidian: Smart action",
-        })
-        vim.keymap.set("n", "<leader>ch", require("obsidian").actions.toggle_checkbox, {
-          desc = "Obsidian: Toggle checkbox status",
-        })
-        vim.keymap.set("n", "d-", "<cmd>0;/#/;:s/-/ /g<CR>w~", {
-          desc = "Obsidian: Format line with header 1",
-        })
-        vim.keymap.set("n", "<leader>rn", "<cmd>Obsidian rename<CR>", {
-          desc = "Obsidian: Rename file",
-        })
-        vim.keymap.set("n", "<leader>f", "<cmd>Obsidian quick_switch<CR>", {
-          desc = "Obsidian: Quick switch",
-        })
-        vim.keymap.set("n", "<leader>/", function()
+        -- Only for this note. Without the buffer, the keys would work in every file.
+        -- The plugin itself maps <CR> to its smart action in notes.
+        local function map(lhs, rhs, desc)
+          vim.keymap.set("n", lhs, rhs, { buffer = note.bufnr, desc = "Obsidian: " .. desc })
+        end
+
+        map("<leader>ch", require("obsidian").actions.toggle_checkbox, "Toggle checkbox status")
+        map("d-", "<cmd>0;/#/;:s/-/ /g<CR>w~", "Format line with header 1")
+        map("<leader>rn", "<cmd>Obsidian rename<CR>", "Rename file")
+        map("<leader>f", "<cmd>Obsidian quick_switch<CR>", "Quick switch")
+        map("<leader>/", function()
           return Snacks.picker.grep({ cwd = Obsidian.dir.filename })
-        end, {
-          desc = "Obsidian: Find in files",
-        })
-        vim.keymap.set("n", "<leader>ob", "<cmd>Obsidian backlinks<CR>", {
-          desc = "Obsidian: Find backlinks",
-        })
-        vim.keymap.set("n", "<leader>od", "<cmd>Obsidian dailies<CR>", {
-          desc = "Obsidian: Find daily notes",
-        })
-        vim.keymap.set("n", "<leader>ot", "ggVGx<cmd>Obsidian template<CR>", {
-          desc = "Obsidian: Replace template in file",
-        })
+        end, "Find in files")
+        map("<leader>ob", "<cmd>Obsidian backlinks<CR>", "Find backlinks")
+        map("<leader>od", "<cmd>Obsidian dailies<CR>", "Find daily notes")
+        map("<leader>ot", "ggVGx<cmd>Obsidian template<CR>", "Replace template in file")
       end,
     },
     attachments = { folder = "zettelkasten/attachments" },
