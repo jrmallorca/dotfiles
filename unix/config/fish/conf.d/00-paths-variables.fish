@@ -25,17 +25,17 @@ set -x GPG_TTY (tty)
 # nvm.fish
 set -x nvm_default_version lts
 
-# Android Development
-set -gx ANDROID_HOME /opt/android-sdk
-fish_add_path /opt/android-sdk/tools/emulator
-fish_add_path $HOME/development/flutter/bin
-fish_add_path $ANDROID_HOME/cmdline-tools/latest/bin
-
 if [ "$OSTYPE" = Linux ]
     fish_add_path $HOME/git-installs/scli
     fish_add_path $HOME/.local/bin
     fish_add_path $HOME/bin
     fish_add_path $HOME/.dotnet/tools
+
+    # Android Development
+    set -gx ANDROID_HOME /opt/android-sdk
+    fish_add_path $ANDROID_HOME/tools/emulator
+    fish_add_path $HOME/development/flutter/bin
+    fish_add_path $ANDROID_HOME/cmdline-tools/latest/bin
 else if [ "$OSTYPE" = MacOS ]
     set -gx EDITOR /opt/homebrew/bin/nvim
 
