@@ -46,6 +46,17 @@ make init-archinstall-amd
 
 There may be a few instances it asks for your password. Fill it in.
 
+After the first login to Hyprland, install the plugin that makes Anki see-through:
+
+```shell
+hyprpm update
+hyprpm add https://github.com/micha4w/Hypr-DarkWindow
+hyprpm enable Hypr-DarkWindow
+hyprpm reload
+```
+
+After a Hyprland update, run `hyprpm update` again.
+
 ### How configs are linked
 
 On Arch, `make arch` links the files in `~/.config` and `~/bin` to this repository with GNU Stow, so an edit here is live straight away.
